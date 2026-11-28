@@ -1,0 +1,35 @@
+name: Release
+on:
+  release: { types: [published] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm test
+      - run: npm run build
+      - name: Build Windows portable exe and installer
+        working-directory: desktop
+        run: |
+          npm install --no-audit --no-fund
+          npm run dist:win
+      # Code signing (SignPath Foundation, free for open source) is added here once the project is accepted.
+      # See docs/code-signing.md.
+      - name: Package downloads
+        shell: pwsh
+        run: |
+          $v = (Get-Content desktop/package.json | ConvertFrom-Json).version
+          Compress-Archive -Path "desktop/dist/MyBlasting-$v-portable.exe" -DestinationPath "MyBlasting-$v-win-x64-portable.zip"
+          Copy-Item dist/index.html "MyBlasting-$v-web.html"
+      - uses: softprops/action-gh-release@v2
+        if: github.event_name == 'release'
+        with:
+          generate_release_notes: true
+          files: |
+            desktop/dist/MyBlasting-*-setup.exe
+            MyBlasting-*-win-x64-portable.zip
+            MyBlasting-*-web.html

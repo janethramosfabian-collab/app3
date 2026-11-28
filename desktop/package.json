@@ -1,0 +1,60 @@
+{
+  "name": "myblasting-desktop",
+  "productName": "MyBlasting",
+  "version": "1.2.0",
+  "description": "MyBlasting · JRamos — diseño de voladura de galerías y análisis de daño del contorno",
+  "author": "JRamos (basado en MyBlasting, MIT)",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "io.github.myblasting",
+    "productName": "MyBlasting",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "MyBlasting-${version}-portable.exe"
+    },
+    "nsis": {
+      "artifactName": "MyBlasting-${version}-setup.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "MyBlasting"
+    },
+    "compression": "maximum"
+  }
+}
