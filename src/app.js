@@ -866,3 +866,8 @@ applyLang();
 })();
 /* ---------- instalación en el celular (solo cuando se sirve por http/https) ---------- */
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+/* ---------- botón «Instalar app» (Android / Chrome) ---------- */
+let instalar = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; document.getElementById('installBtn').hidden = false; });
+document.getElementById('installBtn').addEventListener('click', async () => { if (!instalar) return; instalar.prompt(); try { await instalar.userChoice; } catch (e) {} instalar = null; document.getElementById('installBtn').hidden = true; });
+window.addEventListener('appinstalled', () => { document.getElementById('installBtn').hidden = true; });

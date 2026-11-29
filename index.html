@@ -29,6 +29,7 @@
   --c-perim:#FF63BB;--c-buffer:#7FA6CC;--c-stope:#56C99A;--c-lifter:#E0B36A;--c-cut:#B79CFF;
   --s-paper:#15111B;--s-ink:#F4EEF8;--s-ink2:#C6B8D0;--s-mute:#8E8099;--s-gmin:#211A29;--s-gmaj:#30243B;--s-ext:#3E3049;--s-fill:rgba(244,238,248,.03);
   --s-hole:#06050A;--s-empty:#F4EEF8;--s-shadow:rgba(0,0,0,.55);--s-tag:#F4EEF8;--s-tagt:#0A0A0D;--s-tagt2:#7A2B5C;--s-brand:#B3005F;--s-brandt:#ffffff;--s-brandt2:#FFD1EA}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
 body{font:14px/1.5 var(--f);font-stretch:96%;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;overflow:hidden;font-variant-numeric:tabular-nums}
 button,select,input{font:inherit;color:inherit}
@@ -197,7 +198,7 @@ details.more{margin-top:16px;border-top:1px solid var(--rule)}details.more>summa
   <div class="brand"><div class="logo">MyBlasting</div><div id="projName"></div><small data-i="appSub"></small></div>
   <div class="sp"></div>
   <button class="btn" id="save" data-i="save"></button><button class="btn" id="load" data-i="load"></button>
-  <button class="btn" id="csv" data-i="csv"></button><button class="btn" id="dxf" data-i="dxf"></button><button class="btn primary" id="print" data-i="print"></button><button class="btn tbtn" id="themeBtn"></button><button class="btn tbtn" id="helpBtn" data-i="help"></button>
+  <button class="btn primary" id="installBtn" data-i="install" hidden></button><button class="btn" id="csv" data-i="csv"></button><button class="btn" id="dxf" data-i="dxf"></button><button class="btn primary" id="print" data-i="print"></button><button class="btn tbtn" id="themeBtn"></button><button class="btn tbtn" id="helpBtn" data-i="help"></button>
   <a class="btn tbtn gh" id="ghLink" href="https://github.com/furkankasa/openround" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.81 4.21.61a.75.75 0 0 1 .41 1.28l-3.04 2.97.72 4.19a.75.75 0 0 1-1.09.79L8 12.34l-3.76 1.98a.75.75 0 0 1-1.09-.79l.72-4.19L.83 6.37a.75.75 0 0 1 .41-1.28l4.21-.61L7.33.67A.75.75 0 0 1 8 .25z"/></svg>GitHub</a>
   <input type="file" id="file" accept=".json" hidden>
 </header>
@@ -886,6 +887,7 @@ es: {
   diff2: "Taladros de hastial: el espaciamiento es 0.719 m contra 0.73 m de DRIFT; el taladro más bajo difiere 5 cm.",
   diff3: "Q5 (no se perfora): DRIFT reporta Bmax 1.2466 m, MyBlasting 0.945 m. La regla de DRIFT para Q5 no está documentada.",
   appSub: 'JRamos',
+  install: 'Instalar app',
   project: 'Proyecto', name: 'Nombre', comment: 'Comentario',
   method: 'Método de diseño', bufferRow: 'Fila buffer (recomendado)', chargeRegion: 'Región de carga', holmberg: 'Holmberg',
   damageModel: 'Modelo de daño', ashE: 'Ash modificado – energía', ashP: 'Ash modificado – presión', lk: 'Langefors–Kihlström – energía',
@@ -1790,6 +1792,11 @@ applyLang();
 })();
 /* ---------- instalación en el celular (solo cuando se sirve por http/https) ---------- */
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+/* ---------- botón «Instalar app» (Android / Chrome) ---------- */
+let instalar = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; document.getElementById('installBtn').hidden = false; });
+document.getElementById('installBtn').addEventListener('click', async () => { if (!instalar) return; instalar.prompt(); try { await instalar.userChoice; } catch (e) {} instalar = null; document.getElementById('installBtn').hidden = true; });
+window.addEventListener('appinstalled', () => { document.getElementById('installBtn').hidden = true; });
 </script>
 </body>
 </html>

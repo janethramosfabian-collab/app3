@@ -5,6 +5,7 @@
 - Nuevo nombre **MyBlasting**, subtítulo **JRamos** y nueva identidad visual en negro y fucsia (tema oscuro por defecto, tema claro disponible).
 - Se quitó el selector de idiomas (inglés, turco y ruso); la app queda solo en español.
 - Instalación en el celular: manifiesto, *service worker* (funciona sin conexión) e íconos. Diseño adaptado a pantallas pequeñas: encabezado y herramientas en una fila deslizable, plano fijo arriba y datos debajo.
+- Botón **Instalar app** dentro de la aplicación, página `404.html` de respaldo y la app compilada se incluye en la raíz del repositorio para publicarla sin workflow. Probado bajo subcarpeta, sin internet y con la comprobación de instalabilidad de Chrome.
 - Se agregó el archivo LICENSE con el aviso de copyright original de OpenRound y el de esta adaptación.
 - El motor de cálculo y la validación contra DRIFT no cambian: las 19 pruebas pasan.
 

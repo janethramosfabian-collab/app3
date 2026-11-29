@@ -85,6 +85,7 @@ es: {
   diff2: "Taladros de hastial: el espaciamiento es 0.719 m contra 0.73 m de DRIFT; el taladro más bajo difiere 5 cm.",
   diff3: "Q5 (no se perfora): DRIFT reporta Bmax 1.2466 m, MyBlasting 0.945 m. La regla de DRIFT para Q5 no está documentada.",
   appSub: 'JRamos',
+  install: 'Instalar app',
   project: 'Proyecto', name: 'Nombre', comment: 'Comentario',
   method: 'Método de diseño', bufferRow: 'Fila buffer (recomendado)', chargeRegion: 'Región de carga', holmberg: 'Holmberg',
   damageModel: 'Modelo de daño', ashE: 'Ash modificado – energía', ashP: 'Ash modificado – presión', lk: 'Langefors–Kihlström – energía',

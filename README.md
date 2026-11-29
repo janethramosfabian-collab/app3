@@ -10,13 +10,16 @@ MyBlasting diseña la voladura del frente de una galería o túnel subterráneo:
 
 ## Publicar en GitHub Pages y usarla en el celular
 
-1. Crea un repositorio en GitHub y sube **todo el contenido de esta carpeta** (con la carpeta `.github`).
-2. En el repositorio entra a **Settings → Pages** y, en *Build and deployment → Source*, elige **GitHub Actions**.
-3. Haz un *commit* en la rama `main` (o ejecuta el workflow *Publicar en GitHub Pages* desde la pestaña *Actions*). El workflow corre las pruebas, compila la app y la publica.
-4. Tu dirección será `https://TU-USUARIO.github.io/NOMBRE-DEL-REPOSITORIO/`.
-5. **En Android (Chrome):** abre esa dirección, toca el menú ⋮ y elige **Instalar app** (o **Añadir a la pantalla de inicio**). Queda como una app con su ícono y, después de la primera visita, **funciona sin internet**.
+La app **ya compilada está en la raíz de este repositorio** (`index.html`, `404.html`, `manifest.webmanifest`, `sw.js` y los dos íconos), así que no hace falta ningún workflow.
 
-También puedes descargar el archivo único `dist/index.html` (se genera con `npm run build`) y abrirlo directamente en el navegador del celular. En ese caso no se instala como app, pero todos los cálculos funcionan igual.
+1. Sube todo el contenido de esta carpeta a tu repositorio de GitHub. Si solo puedes subir archivos sueltos desde el celular, sube al menos esos 6 archivos a la **raíz** (no dentro de una carpeta).
+2. En **Settings → Pages**, en *Build and deployment → Source*, elige **Deploy from a branch**, rama `main` y carpeta **/ (root)**. Guarda.
+3. Espera 1 o 2 minutos y abre la dirección:
+   - repositorio llamado `TU-USUARIO.github.io` → `https://TU-USUARIO.github.io/`
+   - cualquier otro nombre, por ejemplo `app3` → `https://TU-USUARIO.github.io/app3/` (la raíz sola, sin `/app3/`, da 404).
+4. **Instalarla en Android (Chrome):** abre la dirección y toca el botón **Instalar app** de la parte superior, o el menú ⋮ → **Instalar app**. Queda como una app con su ícono y, después de la primera visita, **funciona sin internet**.
+
+*Alternativa:* si prefieres que GitHub la compile, elige **GitHub Actions** como *Source* y haz un *commit* en `main`; el workflow `.github/workflows/pages.yml` corre las pruebas, compila y publica. Con `npm run build` se regeneran los archivos de la raíz.
 
 ![MyBlasting en el celular](docs/img/myblasting-celular.png)
 
@@ -61,6 +64,7 @@ Pulsa **Importar perfil topografiado…** y elige un DXF (LWPOLYLINE, POLYLINE, 
 ## Estructura del proyecto
 
 ```
+index.html, 404.html, manifest.webmanifest, sw.js, icon-*.png   la app ya compilada (se publica tal cual)
 src/        engine.js (cálculos y geometría), app.js (interfaz), i18n.js (textos en español), defaults.js, index.template.html
 lib/        clipper.min.js (desfase de polígonos)
 fonts/      Archivo (SIL OFL)

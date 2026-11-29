@@ -17,4 +17,7 @@ for (const [k, f] of [['CLIPPER', 'lib/clipper.min.js'], ['ENGINE', 'src/engine.
 for (const out of ['dist/index.html', 'desktop/app/index.html']) { fs.mkdirSync(path.join(root, path.dirname(out)), { recursive: true }); fs.writeFileSync(path.join(root, out), html); }
 for (const f of fs.readdirSync(path.join(root, 'pwa'))) fs.copyFileSync(path.join(root, 'pwa', f), path.join(root, 'dist', f));
 fs.writeFileSync(path.join(root, 'dist', '.nojekyll'), '');
+fs.copyFileSync(path.join(root, 'dist', 'index.html'), path.join(root, 'dist', '404.html')); // respaldo: si GitHub Pages no encuentra una ruta, abre la app
+// Publicación sin workflow: copia a la raíz del repositorio los archivos listos (GitHub Pages: Deploy from a branch → / (root)).
+for (const f of ['index.html', '404.html', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(root, 'dist', f), path.join(root, f));
 console.log('compilado', (html.length / 1024).toFixed(0) + ' KB');
