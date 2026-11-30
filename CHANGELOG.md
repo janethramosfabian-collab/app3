@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 1.3.0 — Modo app en el celular
+- En pantallas de hasta 720 px la interfaz cambia a un **modo app**: pantalla completa, encabezado compacto con el nombre de la etapa y una barra de progreso, **12 pantallas que se deslizan** (Proyecto, Método y modelo, Geometría, Perforación, Arranque, Macizo rocoso, Explosivos, Factores, Parámetros del modelo, Costos, Plano y Resultados), flechas ‹ › y barra inferior (Etapas, Plano, Resultados, Más).
+- Las acciones (guardar, abrir, CSV, DXF, informe, tema, método, instalar) pasan a un panel inferior en «Más». La lista de etapas permite saltar a cualquiera.
+- Zoom con dos dedos en el plano; en el plano se cambia de pantalla deslizando desde el borde o con las flechas.
+- El escritorio no cambia. El motor de cálculo y la validación contra DRIFT tampoco: las 19 pruebas pasan.
+
 ## 1.2.0 — MyBlasting · JRamos
 - Adaptación al español de OpenRound 1.1.0: interfaz, informes, documentación y mensajes, todo en español (números con punto decimal, formato es-PE).
 - Nuevo nombre **MyBlasting**, subtítulo **JRamos** y nueva identidad visual en negro y fucsia (tema oscuro por defecto, tema claro disponible).

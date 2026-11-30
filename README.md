@@ -17,7 +17,9 @@ La app **ya compilada está en la raíz de este repositorio** (`index.html`, `40
 3. Espera 1 o 2 minutos y abre la dirección:
    - repositorio llamado `TU-USUARIO.github.io` → `https://TU-USUARIO.github.io/`
    - cualquier otro nombre, por ejemplo `app3` → `https://TU-USUARIO.github.io/app3/` (la raíz sola, sin `/app3/`, da 404).
-4. **Instalarla en Android (Chrome):** abre la dirección y toca el botón **Instalar app** de la parte superior, o el menú ⋮ → **Instalar app**. Queda como una app con su ícono y, después de la primera visita, **funciona sin internet**.
+4. **Cómo se siente como app:** en el celular la interfaz se organiza en **12 pantallas que se deslizan** hacia los lados (una por etapa), con barra inferior (Etapas, Plano, Resultados, Más), zoom con dos dedos en el plano y las acciones en un panel inferior. En el plano, desliza desde el borde de la pantalla para cambiar de pantalla (o usa las flechas ‹ ›). Para ver el plano más grande, gira el celular.
+
+**Instalarla en Android (Chrome):** abre la dirección y toca el botón **Instalar app** de la parte superior, o el menú ⋮ → **Instalar app**. Queda como una app con su ícono y, después de la primera visita, **funciona sin internet**.
 
 *Alternativa:* si prefieres que GitHub la compile, elige **GitHub Actions** como *Source* y haz un *commit* en `main`; el workflow `.github/workflows/pages.yml` corre las pruebas, compila y publica. Con `npm run build` se regeneran los archivos de la raíz.
 

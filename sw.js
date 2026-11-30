@@ -1,5 +1,5 @@
 /* MyBlasting · service worker: deja la app disponible sin internet después de la primera visita. */
-const C = 'myblasting-1.2.0';
+const C = 'myblasting-1.3.0';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));

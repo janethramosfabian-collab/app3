@@ -863,6 +863,53 @@ function saveState() { try { localStorage.setItem(STORE, JSON.stringify({ inp, l
 window.MyBlasting = { view: V, design: () => D, measures: () => measures };
 bindSheet();
 applyLang();
+/* ---------- modo app en el celular: etapas que se deslizan, barra inferior, menús y zoom con dos dedos ---------- */
+const MQ = matchMedia('(max-width: 720px)'), mainEl = $('main');
+const slideEls = () => $$('#form > .sec.top, #form details.sec, #centre, #right').sort((a, b) => a.offsetLeft - b.offsetLeft);
+const slideTitle = el => el.matches('.sec.top') ? 'Método y modelo de daño' : el.id === 'centre' ? 'Plano de la frente' : el.id === 'right' ? 'Resultados' : ((el.querySelector('summary') || {}).textContent || '').trim();
+let lastIdx = 0, fitKey = '';
+const curIdx = () => Math.max(0, Math.round(mainEl.scrollLeft / (mainEl.clientWidth || 1)));
+function goSlide(i, smooth = true) { const s = slideEls(); i = Math.max(0, Math.min(s.length - 1, i)); if (s[i]) mainEl.scrollTo({ left: s[i].offsetLeft, behavior: smooth ? 'smooth' : 'auto' }); }
+const closeSheets = () => document.body.classList.remove('sh-acts', 'sh-stages');
+function mobSync() {
+  if (!MQ.matches) return;
+  const s = slideEls(), i = Math.min(curIdx(), s.length - 1), el = s[i]; if (!el) return; lastIdx = i;
+  document.body.dataset.slide = el.id === 'centre' ? 'plot' : el.id === 'right' ? 'res' : 'form';
+  if (el.id === 'centre') { const k = el.clientWidth + 'x' + el.clientHeight + document.body.dataset.slide; if (k !== fitKey && el.clientWidth) { fitKey = k; requestAnimationFrame(() => { fitView(); draw(); }); } }
+  $('#stageNo').textContent = (i + 1) + '/' + s.length; $('#stageTitle').textContent = slideTitle(el);
+  $('#prog i').style.width = ((i + 1) / s.length * 100) + '%';
+  $$('#bnav button').forEach(b => b.classList.toggle('on', (b.dataset.n === 'plot' && el.id === 'centre') || (b.dataset.n === 'res' && el.id === 'right') || (b.dataset.n === 'stages' && el.id !== 'centre' && el.id !== 'right')));
+  $('#prevS').disabled = i === 0; $('#nextS').disabled = i === s.length - 1;
+  $('#stages').innerHTML = s.map((e, k) => `<button data-k="${k}" class="${k === i ? 'on' : ''}"><b>${k + 1}</b>${slideTitle(e)}</button>`).join('');
+}
+function mobBuild() { if (!MQ.matches) return; $$('#form details').forEach(d => { d.open = true; }); mobSync(); }
+function placeFooter() { const f = $('footer'); if (MQ.matches) $('#right').appendChild(f); else document.body.insertBefore(f, $('#bnav')); }
+let raf = 0; mainEl.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mobSync); }, { passive: true });
+$('#prevS').addEventListener('click', () => goSlide(curIdx() - 1));
+$('#nextS').addEventListener('click', () => goSlide(curIdx() + 1));
+$('#bnav').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return; const n = b.dataset.n, s = slideEls();
+  if (n === 'plot') { closeSheets(); goSlide(s.indexOf($('#centre'))); }
+  else if (n === 'res') { closeSheets(); goSlide(s.indexOf($('#right'))); }
+  else { const k = n === 'stages' ? 'sh-stages' : 'sh-acts', was = document.body.classList.contains(k); closeSheets(); if (!was) document.body.classList.add(k); }
+});
+$('#stages').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { closeSheets(); goSlide(+b.dataset.k); } });
+$('#scrim').addEventListener('click', closeSheets);
+$('.acts').addEventListener('click', ev => { const b = ev.target.closest('button,a'); if (!b) return; if (b.id !== 'themeBtn') setTimeout(closeSheets, 0); if (b.id === 'helpBtn' && MQ.matches) setTimeout(() => goSlide(slideEls().indexOf($('#right'))), 60); });
+new MutationObserver(mobBuild).observe($('#form'), { childList: true });
+addEventListener('resize', () => { if (MQ.matches) goSlide(lastIdx, false); });
+MQ.addEventListener('change', () => { placeFooter(); mobBuild(); closeSheets(); });
+/* zoom con dos dedos en el plano */
+{ const sv = plot(), ptr = new Map(); let pinch = null;
+  sv.addEventListener('pointerdown', ev => { ptr.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    if (ptr.size === 2) { pan = null; drag = null; const [a, b] = [...ptr.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, sc: V.sc, ox: V.ox, oy: V.oy, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 }; ev.stopImmediatePropagation(); } }, true);
+  sv.addEventListener('pointermove', ev => { if (!ptr.has(ev.pointerId)) return; ptr.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    if (pinch && ptr.size === 2) { ev.stopImmediatePropagation(); const [a, b] = [...ptr.values()], r = sv.getBoundingClientRect(), d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const sc = clamp(pinch.sc * d / pinch.d, V.fitSc * 0.3, V.fitSc * 40), wx = (pinch.mx - r.left - pinch.ox) / pinch.sc, wy = (pinch.oy - (pinch.my - r.top)) / pinch.sc;
+      V.sc = sc; V.ox = (a[0] + b[0]) / 2 - r.left - wx * sc; V.oy = (a[1] + b[1]) / 2 - r.top + wy * sc; draw(); } }, true);
+  const fin = ev => { ptr.delete(ev.pointerId); if (ptr.size < 2) pinch = null; };
+  sv.addEventListener('pointerup', fin, true); sv.addEventListener('pointercancel', fin, true); }
+placeFooter(); mobBuild(); addEventListener('load', () => { mobBuild(); goSlide(0, false); });
 })();
 /* ---------- instalación en el celular (solo cuando se sirve por http/https) ---------- */
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
